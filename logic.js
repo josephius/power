@@ -275,9 +275,10 @@ class Player {
 }
                 
 class Game {
-    players = [];
-    pairs = new Map();
+
     constructor() {
+        this.players = [];
+        this.pairs = new Map();
         for (let strat of strategies) {
             for (let i = 0; i < Number(document.getElementById("Num" + strat).innerHTML); i++) {
                 // Initialize n players per strategy, with a random starting points between 1 and max

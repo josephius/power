@@ -223,9 +223,10 @@ class Player:
                     return self.opponent.action
                 
 class Game:
-    players = []
-    pairs = {}
+    
     def __init__(self):
+        self.players = []
+        self.pairs = {}
         for strat in strategies:
             for i in range(starting_numbers[strat]):
                 # Initialize n players per strategy, with a random starting points between 1 and max
