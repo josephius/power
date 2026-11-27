@@ -303,14 +303,16 @@ class Game:
                     surviving_strategies.add(player.strategy)
                     strategy_counts[player.strategy] = 1
                     strategy_points[player.strategy] = player.points
-        # Order by highest to lowest
-        strategy_counts = dict(sorted(strategy_counts.items(), key=lambda item: item[1], reverse=True))
-        strategy_points = dict(sorted(strategy_points.items(), key=lambda item: item[1], reverse=True))
-        # Display results
-        print('Surviving Strategies: ' + str(surviving_strategies))
-        print('Strategy Counts' + str(strategy_counts))
-        print('Strategy Points' + str(strategy_points))
+        return surviving_strategies, strategy_counts, strategy_points
 
+def display_score(surviving_strategies, strategy_counts, strategy_points):
+    # Order by highest to lowest
+    strategy_counts = dict(sorted(strategy_counts.items(), key=lambda item: item[1], reverse=True))
+    strategy_points = dict(sorted(strategy_points.items(), key=lambda item: item[1], reverse=True))
+    # Display results
+    print('Surviving Strategies: ' + str(surviving_strategies))
+    print('Strategy Counts' + str(strategy_counts))
+    print('Strategy Points' + str(strategy_points))
 
 def play_dilemma(player):
     # Create temporary state variables
@@ -431,7 +433,8 @@ def main():
             roll = random.randint(1, chance_of_end) # Each round after minimum there is a chance of the game ending
             if roll == 1:
                 running = False
-    game.score()
+    surviving_strategies, strategy_counts, strategy_points = game.score()
+    display_score(surviving_strategies, strategy_counts, strategy_points)
 
 if __name__ == "__main__":
     main()
